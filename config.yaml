@@ -1,0 +1,18 @@
+github:
+  tracking_file: ".contributions"
+
+daily_commit:
+  min_commits: 1
+  max_commits: 3
+
+project_creator:
+  languages:
+    - python
+    - javascript
+
+  project_names:
+    - weather-app
+    - task-manager
+    - notes-api
+
+kill_switch: false
