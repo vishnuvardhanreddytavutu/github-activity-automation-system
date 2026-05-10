@@ -1,5 +1,6 @@
 import os
 import requests
+import logging
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -18,12 +19,17 @@ HEADERS = {
 BASE_URL = "https://api.github.com"
 
 def get_repositories():
-    response = requests.get(
-        f"{BASE_URL}/user/repos",
-        headers=HEADERS
-    )
+    try:
+        response = requests.get(
+            f"{BASE_URL}/user/repos",
+            headers=HEADERS
+        )
 
-    return response.json()
+        return response.json()
+
+    except Exception as e:
+     logging.error(f"Error fetching repositories: {e}")
+    return []
 
 
 
@@ -35,17 +41,22 @@ def create_repository(repo_name):
         "private": False
     }
 
-    response = requests.post(
-        f"{BASE_URL}/user/repos",
-        headers=HEADERS,
-        json=data
-    )
+    try:
+        response = requests.post(
+            f"{BASE_URL}/user/repos",
+            headers=HEADERS,
+            json=data
+        )
 
-    if response.status_code not in [200, 201]:
-        print("Repository creation failed.")
-        print(response.json())
+        if response.status_code not in [200, 201]:
+            logging.error("Repository creation failed.")
+            logging.error(response.json())
 
-    return response
+        return response
+
+    except Exception as e:
+        logging.error(f"Repository API Error: {e}")
+
 
 
 
@@ -70,13 +81,17 @@ def create_or_update_file(owner, repo, path, content, message):
     if sha:
         data["sha"] = sha
 
-    response = requests.put(
+    try:
+     response = requests.put(
         url,
         headers=HEADERS,
         json=data
-    )
+     )
 
-    return response.json()
+     return response.json()
+
+    except Exception as e:
+     logging.error(f"File Update API Error: {e}")
 
 
 

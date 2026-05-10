@@ -1,4 +1,5 @@
 import random
+import logging
 import argparse
 from datetime import date
 from utils import load_config, load_state, save_state, setup_logger
@@ -21,13 +22,13 @@ parser.add_argument(
 args = parser.parse_args()
 
 if config["kill_switch"]:
-    print("Kill switch enabled")
+    logging.error("Kill switch enabled")
     exit()
     
  
     
 if state["last_run_date"] == today and not args.force:
-    print("Already executed today")
+    logging.info("Already executed today")
     exit()
 
 repos = get_repositories()
@@ -51,7 +52,7 @@ selected_repo = random.choice(available_repos)
 repo_name = selected_repo["name"]
 owner = selected_repo["owner"]["login"]
 
-print("Selected Repo:", repo_name)
+logging.info(f"Selected Repo: {repo_name}")
 
 commit_count = random.randint(
     config["daily_commit"]["min_commits"],
@@ -74,7 +75,7 @@ for i in range(commit_count):
         commit_message
     )
 
-    print(f"Commit {i+1} Created Successfully")
+logging.info(f"Commit {i+1} Created Successfully")
 
 state["last_run_date"] = today
 state["last_repo"] = repo_name
