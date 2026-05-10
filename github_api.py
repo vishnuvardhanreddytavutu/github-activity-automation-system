@@ -5,6 +5,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 TOKEN = os.getenv("GITHUB_TOKEN")
+if not TOKEN:
+    raise Exception(
+        "GitHub token not found in .env file"
+    )
 
 HEADERS = {
     "Authorization": f"token {TOKEN}",
@@ -37,7 +41,11 @@ def create_repository(repo_name):
         json=data
     )
 
-    return response.json()
+    if response.status_code not in [200, 201]:
+        print("Repository creation failed.")
+        print(response.json())
+
+    return response
 
 
 

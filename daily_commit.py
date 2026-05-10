@@ -60,7 +60,9 @@ commit_count = random.randint(
 
 for i in range(commit_count):
 
-    commit_message = f"daily automated commit {i+1}"
+    commit_message = random.choice(
+    config["daily_commit"]["commit_messages"]
+)
 
     content = f"Updated on {today} - commit {i+1}"
 
